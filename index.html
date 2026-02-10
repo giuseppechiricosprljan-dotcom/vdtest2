@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vodice, Croatia - Your Adriatic Paradise</title>
+    <style>
+        :root {
+            --primary-color: #0066cc;
+            --secondary-color: #ff6b35;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                        url('https://www.saxyachting.hr/medias/page/big/15/58.jpg') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            margin-top: 70px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1.2s;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 35px;
+            background: var(--secondary-color);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 1.4s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255,107,53,0.3);
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--text-dark);
+        }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .card-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: var(--white);
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--secondary-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+            
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="nav-container">
+                <a href="#" class="logo">🌊 Vodice</a>
+                <ul class="nav-links">
+                    <li><a href="#beaches">Beaches</a></li>
+                    <li><a href="#attractions">Attractions</a></li>
+                    <li><a href="#activities">Activities</a></li>
+                    <li><a href="#accommodation">Stay</a></li>
+                    <li><a href="#dining">Dining</a></li>
+                    <li><a href="#events">Events</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Vodice</h1>
+            <p>Where the Adriatic Sea Meets Croatian Hospitality</p>
+            <a href="#explore" class="cta-button">Explore Paradise</a>
+        </div>
+    </section>
+
+    <!-- Quick Facts -->
+    <section class="section" id="explore">
+        <div class="container">
+            <h2 class="section-title">Why Choose Vodice?</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-image" style="background-image: url('https://cdn.croatia.hr/mediagallery-dxp-production/_mosaicImage_vodice_panorama_sky_otoci_Andrija_Carli_sm_81022.jpg')"></div>
+                    <div class="card-content">
+                        <h3>📍 Prime Location</h3>
+                        <p>Located just 11km from Šibenik and perfectly positioned between Split and Zadar airports.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-image" style="background-image: url('https://villa-corcovado.com/storage/app/media/sightseeing/vodice-beaches.jpeg')"></div>
+                    <div class="card-content">
+                        <h3>🏖️ Stunning Beaches</h3>
+                        <p>Crystal clear waters and pristine beaches await you in this coastal paradise.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-image" style="background-image: url('https://image.arrivalguides.com/1230x800/16/d8731f7bfd6663cbc8bfd3eac1bb199e.jpg')"></div>
+                    <div class="card-content">
+                        <h3>🏛️ Rich Culture</h3>
+                        <p>Experience authentic Dalmatian culture, cuisine, and warm Croatian hospitality.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+ 
+    <!-- Beaches Section -->
+    <section class="section" id="beaches">
+        <div class="container">
+            <h2 class="section-title">Beautiful Beaches</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-image" style="background-image: url('https://www.vodice.hr/assets/images/Plaze/hangar-1.jpg')"></div>
+                    <div class="card-content">
+                        <h3>🏖️ Hangar Beach</h3>
+                        <p><strong>Location:</strong> Town Center</p>
+                        <p><strong>Type:</strong> Sandy/Pebble</p>
+                        <p><strong>Facilities:</strong> Showers, toilets, restaurants, water sports</p>
+                        <p>Vodice's main beach offering everything you need for a perfect day by the sea.</p>
+                    </div>
+                </div>
+                <div class="chap">
+                    <div class="card-image" style="background-image: url('https://cdn.kroati.de/images/uploads/info/straende/dalmatien/vodice/vodice_plava-plaza-blauer-strand_aleksandar-gospic.jpg')"></div>
+                    <div class="card-content">
+                        <h3>🏖️ Blue Beach</h3>
+                        <p><strong>Location:</strong> West of Town</p>
+                        <p><strong>Type:</strong> Rocky with concrete platforms</p>
+                        <p><strong>Facilities:</strong> Natural shade, crystal clear water</p>
+                        <p>Hidden gem with exceptionally clear waters perfect for underwater exploration.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-image" style="background-image: url('https://cdn.kroati.de/images/uploads/reisefuehrer/kroatien/norddalmatien/tribunj/tribunj_altort-promenade_tz-bribunj.jpg')"></div>
+                    <div class="card-content">
+                        <h3>🏖️ Tribunj</h3>
+                        <p><strong>Location:</strong> Tribunj (2km from Vodice)</p>
+                        <p><strong>Type:</strong> Rocky, concrete Platforms </p>
+                        <p><strong>Facilities:</strong> Natural Beaches, Crystal Clear Water </p>
+                      
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities Section -->
+    <section class="section" id="activities" style="background: var(--bg-light);">
+        <div class="container">
+            <h2 class="section-title">Activities & Adventures</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-image" style="background-image: url('https://www.swedishnomad.com/wp-content/images/2022/05/Krka-nationalpark.jpg')"></div>
+                    <div class="card-content">
+                        <h3>🚤 National Parks </h3>
+                        <p><strong>Krka National Park:</strong> 15km </p>
+                        <p><strong>Plitvice</strong> 50km</p>
+                        <p>Enjoy beautiful waterfalls in a green environment</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-image" style="background-image: url('https://www.wineandmore.com/wp-content/uploads/2023/06/Kornati-National-Park.jpg')"></div>
+                    <div class="card-content">
+                        <h3>⛵ Boat Excursions</h3>
+                        <p><strong>Kornati Islands:</strong> €80-120/person</p>
+                        <p><strong>Fishing Trips:</strong> €60-100/person</p>
+                        <p><strong>Sunset Cruise:</strong> €35-50/person</p>
+                        <p>Explore the stunning Adriatic islands and hidden bays with guided boat tours.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-image" style="background-image: url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/11/5d/96/cb/hacienda-eingangsbereich.jpg?w=700&h=-1&s=1')"></div>
+                    <div class="card-content">
+                        <h3>🎉 Nightlife</h3>
+                        <p><strong>Night Club:</strong> Hacienda, Opium Club</p>
+                        <p><strong>Cocktail Bars:</strong> Olympia Sky Rooftop Bar, Makina </p>
+                        <p><strong>Live Music:</strong> Nightly performances</p>
+                        <p>Enjoy vibrant nightlife with beach bars, famous clubs, and live entertainment.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+<!-- Dining Section -->
+<section class="section" id="dining">
+    <div class="container">
+        <h2 class="section-title">Dining in Vodice</h2>
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-image" style="background-image: url('https://www.vodice.hr/assets/images/gastro-zabava/restorani/guloz.png')"></div>
+                <div class="card-content">
+                    <h3>🍽️ Restaurant Guloz</h3>
+                    <p><strong>📍 Location:</strong> Obala dr. Franje Tuđmana 12</p>
+                    <p><strong>🍴 Cuisine:</strong> Traditional Dalmatian food prepared in a special way</p>
+                    <p><strong>💰 Price:</strong> €€€</p>
+                    <p><strong>⭐ Specialties:</strong> Fresh seafood, meat, homemade pasta </p>
+                    <p>Authentic Dalmatian cuisine with stunning sea views. Known for their fresh daily catch and traditional cooking methods.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-image" style="background-image: url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/06/31/3e/a2/t-bone-steak.jpg?w=900&h=500&s=1')"></div>
+                <div class="card-content">
+                    <h3>🍽️ Garbun Steak House</h3>
+                    <p><strong>📍 Location:</strong> Ribarska ulica 1</p>
+                    <p><strong>🍴 Cuisine:</strong> Mediterranean</p>
+                    <p><strong>💰 Price:</strong> €€</p>
+                    <p><strong>⭐ Specialties:</strong> Black risotto, octopus salad, local wines</p>
+                    <p>Family-run restaurant serving homemade Mediterranean dishes in a charming old town setting.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-image" style="background-image: url('https://media-cdn.tripadvisor.com/media/photo-m/1280/1d/23/ec/23/we-are-located-in-the.jpg')"></div>
+                <div class="card-content">
+                    <h3>🍽️ Restaurant Strikoman </h3>
+                    <p><strong>📍 Location:</strong> Obala dr. Franje Tuđmana 24</p>
+                    <p><strong>🍴 Cuisine:</strong> International & Seafood</p>
+                    <p><strong>💰 Price:</strong> €€€</p>
+                    <p><strong>⭐ Specialties:</strong> Lobster, steak, vegetarian options</p>
+                    <p>Modern restaurant with panoramic sea views and an extensive wine list featuring local Croatian wines.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-image" style="background-image: url('https://www.tz-vodice.hr/wp-content/uploads/2021/05/DSC_0201-1024x683.jpg')"></div>
+                <div class="card-content">
+                    <h3>🍕 Pizzeria Porto</h3>
+                    <p><strong>📍 Location:</strong> Šetalište P. Prka 8</p>
+                    <p><strong>🍴 Cuisine:</strong> Italian/Pizza</p>
+                    <p><strong>💰 Price:</strong> €</p>
+                    <p><strong>⭐ Specialties:</strong> Wood-fired pizza, pasta, gelato</p>
+                    <p>Popular family-friendly spot with authentic Italian pizza and great value for money.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-image" style="background-image: url('https://www.tz-vodice.hr/wp-content/uploads/2021/05/DSC_0211-1024x683.jpg')"></div>
+                <div class="card-content">
+                    <h3>🍷 Konoba Mašković</h3>
+                    <p><strong>📍 Location:</strong> Old Town, Vodice</p>
+                    <p><strong>🍴 Cuisine:</strong> Traditional Konoba</p>
+                    <p><strong>💰 Price:</strong> €€</p>
+                    <p><strong>⭐ Specialties:</strong> Prosciutto, cheese platters, local wines</p>
+                    <p>Authentic Croatian tavern experience in a historic stone building with local delicacies.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-image" style="background-image: url('https://www.tz-vodice.hr/wp-content/uploads/2021/05/DSC_0221-1024x683.jpg')"></div>
+                <div class="card-content">
+                    <h3>🥘 Restaurant Galija</h3>
+                    <p><strong>📍 Location:</strong> Obala dr. Franje Tuđmana 16</p>
+                    <p><strong>🍴 Cuisine:</strong> Seafood</p>
+                    <p><strong>💰 Price:</strong> €€€</p>
+                    <p><strong>⭐ Specialties:</strong> Fish stew, mussels, squid</p>
+                    <p>Specialized seafood restaurant with fresh daily catches and traditional Dalmatian recipes.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dining Tips Section -->
+        <div style="margin-top: 4rem; background: var(--bg-light); padding: 2rem; border-radius: 15px;">
+            <h3 style="text-align: center; margin-bottom: 2rem; color: var(--primary-color);">🍽️ Dining Tips in Vodice</h3>
+            <div class="card-grid">
+                <div style="background: white; padding: 1.5rem; border-radius: 10px;">
+                    <h4>🕐 Best Times</h4>
+                    <p>Book restaurants in advance during July-August. Lunch hours: 12-3 PM, Dinner: 6-11 PM.</p>
+                </div>
+                <div style="background: white; padding: 1.5rem; border-radius: 10px;">
+                    <h4>🍷 Local Wines</h4>
+                    <p>Try local Dalmatian wines like Plavac Mali (red) and Pošip (white) with your meal.</p>
+                </div>
+                <div style="background: white; padding: 1.5rem; border-radius: 10px;">
+                    <h4>🦞 Must-Try Dishes</h4>
+                    <p>Don't miss fresh seafood, grilled fish, peka (traditional slow-cooked meat), and black risotto.</p>
+                </div>
+                <div style="background: white; padding: 1.5rem; border-radius: 10px;">
+                    <h4>💳 Payment</h4>
+                    <p>Most restaurants accept credit cards, but it's good to have some cash for smaller places.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+    <!-- Call to Action -->
+    <section class="section">
+        <div class="container" style="text-align: center;">
+            <h2 class="section-title">Ready for Your Vodice Adventure?</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem;">Start planning your perfect Croatian getaway today</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="#accommodation" class="cta-button">Book Accommodation</a>
+                <a href="#activities" class="cta-button" style="background: var(--primary-color);">Plan Activities</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Vodice</h3>
+                    <p>Your complete guide to experiencing the best of Vodice, Croatia's premier coastal destination.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#beaches">Beaches</a></li>
+                        <li><a href="#attractions">Attractions</a></li>
+                        <li><a href="#activities">Activities</a></li>
+                        <li><a href="#accommodation">Accommodation</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li>📍 Vodice, Croatia</li>
+                        <li>📧 info@vodice-croatia.com</li>
+                        <li>📞 +385 22 444 000</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div style="display: flex; gap: 1rem; font-size: 1.5rem;">
+                        <a href="#">📘</a>
+                        <a href="#">📷</a>
+                        <a href="#">🐦</a>
+                        <a href="#">📺</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Vodice, Croatia. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards
+        document.querySelectorAll('.card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
